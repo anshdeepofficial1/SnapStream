@@ -12,16 +12,30 @@
  const pct=()=>state.photos.length?Math.min(100,Math.round(100*state.photos.filter(p=>state.records[p.id]).length/state.photos.length)):0;
  const nav=[['home','⌂ Overview'],['review','✓ Review Quest'],['people','♧ People'],['help','? How it works']];
  function collect(){
-  // Collect only images already rendered in the DOM; do not access undocumented private APIs.
-  const imgs=[...document.querySelectorAll('img')].filter(el=>!host.contains(el));
-  const used=new Set();const items=[];
-  for(const el of imgs){
-   const rect=el.getBoundingClientRect();const src=el.currentSrc||el.src;
-   if(!src||(!src.startsWith('https:')&&!src.startsWith('blob:'))||el.naturalWidth<90||el.naturalHeight<90||rect.width<60||rect.height<60)continue;
+  // Best-effort, visible DOM-only scanning: do not call private Google Photos APIs.
+  // Google Photos may render its thumbnails as CSS backgrounds rather than IMG nodes.
+  const nodes=[...document.querySelectorAll('img,[style*="background-image"],[style*="background:"]')];
+  const used=new Set(state.photos.map(p=>p.id));
+  for(const el of nodes){
+   if(host.contains(el))continue;
+   const rect=el.getBoundingClientRect();
+   if(rect.width<60||rect.height<60)continue;
+   let src='';
+   if(el.tagName==='IMG'){
+    if(el.naturalWidth<90||el.naturalHeight<90)continue;
+    src=el.currentSrc||el.src||'';
+   }else{
+    const bg=getComputedStyle(el).backgroundImage||'';
+    const match=bg.match(/^url\\(["']?(.*?)["']?\\)$/);
+    if(match)src=match[1];
+   }
+   if(!src||(!src.startsWith('https:')&&!src.startsWith('blob:')))continue;
+   // Strip CSS escaping and omit query tokens from the local review identifier.
    const id=src.split('?')[0].slice(0,600);
-   if(used.has(id))continue;used.add(id);items.push({id,src});
+   if(!id||used.has(id))continue;
+   used.add(id);state.photos.push({id,src});
   }
-  state.photos=items;state.index=Math.min(state.index,Math.max(0,items.length-1));
+  state.index=Math.min(state.index,Math.max(0,state.photos.length-1));
  }
  const photo=()=>state.photos[state.index];
  const menu=()=>nav.map(([id,label])=>'<button data-page="'+id+'" class="nav '+(state.page===id?'on':'')+'">'+label+'</button>').join('');
