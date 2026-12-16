@@ -21,8 +21,12 @@
  const scheduleCollect=()=>{if(timer)return;timer=setTimeout(()=>{timer=0;if(state.scanning){collect();updateDock();}},240)};
  function getGalleryScroller(){
   const main=document.querySelector('c-wiz[role="main"],[role="main"],main')||document.body;
-  const candidates=[...main.querySelectorAll('*'),document.scrollingElement].filter(Boolean)
-   .filter(el=>el!==host&&!host.contains(el)&&el.scrollHeight>el.clientHeight+160&&el.clientHeight>180);
+  const candidates=[...main.querySelectorAll('*'),main,document.scrollingElement].filter(Boolean)
+   .filter(el=>el!==host&&!host.contains(el)&&el.scrollHeight>el.clientHeight+160&&el.clientHeight>180)
+   .filter(el=>{
+     const r=el.getBoundingClientRect();
+     return el===document.scrollingElement||r.width>=window.innerWidth*.4;
+   });
   candidates.sort((a,b)=>{
    const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();
    const score=(el,r)=>((r.width>window.innerWidth*.45)?100000:0)+Math.min(100000,el.scrollHeight-el.clientHeight)+Math.min(2000,r.width);
