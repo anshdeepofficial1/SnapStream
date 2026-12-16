@@ -129,7 +129,7 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const reviewed=()=>Object.keys(state.records).length;
  const save=()=>chrome.storage.local.set({[KEY]:{records:state.records,names:state.names,sourceGroupUrl:state.sourceGroupUrl,sourceGroupName:state.sourceGroupName}});
- const isPeopleContext=()=>/photos.google.com\/(people|search\/)/.test(location.href);
+ const isPeopleContext=()=>location.origin==='https://photos.google.com' && /\/(people\/[^/?#]+|search\/[^?#]+)/.test(location.pathname);
  const captureGroup=()=>{
    if(!isPeopleContext())return false;
    // An exact group URL must be captured while the user is viewing that group.
@@ -146,7 +146,7 @@
  };
 
  const pct=()=>state.photos.length?Math.min(100,Math.round(100*state.photos.filter(p=>state.records[p.id]).length/state.photos.length)):0;
- const nav=[['home','⌂ Overview'],['review','✓ Review Quest'],['people','♧ People'],['native-people','↗ Google People'],['help','? How it works']];
+ const nav=[['home','⌂ Overview'],['review','✓ Review Quest'],['people','♧ People'],['native-people','↗ Google People'],['corrections','⚑ Corrections'],['help','? How it works']];
  function collect(){
   const nodes=document.querySelectorAll('img,[style],[role="img"]');
   const used=new Set(state.photos.map(p=>p.id));
@@ -241,6 +241,15 @@
    if(state.page==='review')body=renderSwipe();
    if(state.page==='people')body='<div class="eyebrow">Your local labels</div><h1>People you have verified.</h1><p>These are labels created in Kinfolk, not Google Photos People & Pets groups.</p><div class="panel"><h2>Verified names</h2><div class="people">'+(state.names.length?state.names.map(n=>'<span class="person">'+esc(n)+'</span>').join(''):'<div class="empty">No verified names yet. Start the Photo Quest to add people.</div>')+'</div><div class="notice">Google Photos People & Pets names are not available through the official API. This extension does not claim to read them.</div></div>';
    if(state.page==='native-people')body='<div class="eyebrow">Real Google Photos organization</div><h1>Names that actually save.</h1><p>Review and edit Google Photos\' own People &amp; Pets groups. Kinfolk\'s local review labels do not change your Google account.</p><section class="columns"><div class="panel"><h2>Native People &amp; Pets</h2><p>Google Photos already detects groups of faces. Name them, verify duplicates, and correct wrong groups using Google\'s own controls.</p><div class="footer-actions"><button class="primary" data-act="native-people">Open People &amp; Pets ↗</button><button class="pill" data-act="native">Return to Google Photos</button></div><div class="notice">Names changed inside Google Photos are saved to your Google account. Google may not detect every face, and the extension cannot create missing native face detections.</div></div><div class="panel"><h2>Review checklist</h2><p><b>1.</b> Open a face group and click Add a name or Edit name label.</p><p><b>2.</b> For two groups of the same person, assign the same existing name and confirm Google\'s merge prompt only after checking.</p><p><b>3.</b> To fix a photo, open it, select Info → People → Edit, choose the correct face label and click Done.</p><p><b>4.</b> Reopen the face group to verify the changes saved.</p><span class="tag">No deleting or risky bulk edits</span></div></section>';
+   if(state.page==='corrections'){
+     const pending=state.photos.filter(p=>state.records[p.id]?.kind==='wrong');
+     body='<div class="eyebrow">Action queue · Local only</div><h1>Wrong-person corrections</h1>'+
+       '<p>These are flagged for correction, NOT saved into Google Photos. Open the original People group to make each change using Google Photos\' own controls.</p>'+
+       '<div class="panel"><h2>'+pending.length+' corrections queued</h2>'+
+       (pending.length?'<div class="photos">'+pending.map(p=>'<button class="thumb" title="Review queued correction" data-jump="'+esc(p.id)+'"><img src="'+esc(p.src)+'" alt="Pending correction"></button>').join('')+'</div>':'<div class="empty">No wrong-person corrections queued yet.</div>')+
+       '<div class="footer-actions"><button class="primary" data-act="open-source-group">Open original Google Photos group ↗</button></div>'+
+       '<div class="notice">A queued record is not proof of a Google Photos change. We cannot automatically mark these synced through its face-group API.</div></div>';
+   }
    if(state.page==='help')body='<div class="eyebrow">How it works</div><h1>Play safely inside Google Photos.</h1><div class="panel"><h2>1. Scan what is visible</h2><p>Only image tiles currently rendered in your browser are found. This is not a full Google Photos library scan.</p><h2>2. Confirm or skip</h2><p>Review photos and store your choices in this browser. No photo or face biometric data is uploaded to our servers.</p><h2>3. Organize originals in Google Photos</h2><p>Use the native Google Photos UI to create albums or correct People & Pets. Kinfolk cannot guarantee bulk write access or automatic face grouping.</p><h2>4. Resume anytime</h2><p>Review choices are saved locally and can be cleared below.</p><div class="footer-actions"><button class="pill" data-act="clear">Clear local quest progress</button><button class="primary" data-act="native">Return to Google Photos</button></div></div>';
    view.innerHTML='<div class="shell"><aside class="side"><div class="brand"><i>✿</i>Kinfolk</div>'+menu()+'<div class="sidefoot">Designed for Google Photos · Private beta<br>Only photos visible in the browser are scanned.</div></aside><main class="main"><div class="top"><div class="eyebrow">Material-inspired · Photo Quest</div><button class="pill" data-act="native">✕ Exit Kinfolk Mode</button></div>'+body+'</main></div><div class="mobilebar">'+menu().replace(/⌂ Overview/g,'Home').replace(/✓ Review Quest/g,'Review').replace(/♧ People/g,'People').replace(/\? How it works/g,'Help')+'</div>';
  }
@@ -258,7 +267,7 @@
   if(page){state.page=page;render();return;}
   if(jump){let i=state.photos.findIndex(p=>p.id===jump);if(i>=0)state.index=i;state.page='review';render();return;}
   if(act==='native'){state.active=false;render();return;}
-  if(act==='capture-group'){captureGroup();render();return;}
+  if(act==='capture-group'){if(!captureGroup())alert('Open an individual People & Pets face group in Google Photos first, then activate Kinfolk to link it.');render();return;}
   if(act==='open-source-group'){openSourceGroup();return;}
   if(act==='correct'){decide('correct');return;}
   if(act==='later'){decide('later');return;}
