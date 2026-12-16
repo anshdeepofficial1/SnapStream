@@ -52,3 +52,17 @@ These are heuristic thumbnail loads, **not** guaranteed coverage or access to fu
 ## Native Google Photos people review
 
 Use the **Google People** tab in Kinfolk to open Google Photos' actual **People & Pets** interface (`https://photos.google.com/people`). There, Google Photos supports naming existing detected face groups, merging duplicate groups after confirmation, and correcting detected face labels through the native photo Info → People → Edit controls. These changes are saved in Google Photos; Kinfolk's local Photo Quest names are **not** synced to Google's private face groups. No automated private API calls or destructive actions are performed. For complete official instructions see https://support.google.com/photos/answer/6128838?co=GENIE.Platform%3DDesktop&hl=en .
+
+## Kinfolk Swipe Quest (People Review beta)
+
+Open Kinfolk on Google Photos and choose **Review Quest**. Select or type a person in **Reviewing person**, then review candidate photos by gesture or mouse/keyboard:
+
+- **Swipe right / Right Arrow**: confirm current candidate for the selected person.
+- **Swipe left / Left Arrow**: mark wrong person and enter the correct person's name or `Unknown`.
+- **Swipe up / Up Arrow**: review later.
+- **Z / Undo**: revert the last local decision.
+- Use the Careful or Thorough auto-scanner to collect more candidate images.
+
+Records are saved in `chrome.storage.local`. Wrong-person labels receive the explicit status `needs-google-correction`. No face label is changed in Google Photos by a swipe. The current browser scanner cannot reliably map thumbnails to Google's private People & Pets face group identities, and the Photos Library API does not grant full access or face-group write operations. Only use **Google People** and Google's native interface to make actual name/group changes. This stage is a functional interaction prototype and **not** a completed Google Photos synchronization system.
+
+For full functionality, follow-up work requires testing Google Photos' native UI for an authorized workflow, matching each review candidate to a specific native group, and verifying results inside Google Photos. Do not treat XP or local statuses as proof of remote updates.
