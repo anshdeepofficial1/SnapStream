@@ -1,33 +1,20 @@
 {
-  "name": "SnapStream - Image Downloader",
-  "description": "Deep-scan websites, preserve website order, create ZIP packages, and download protected-site images more reliably.",
-  "version": "5.0.9",
-  "minimum_chrome_version": "116",
   "manifest_version": 3,
+  "name": "Kinfolk — Google Photos Quest",
+  "short_name": "Kinfolk",
+  "version": "0.1.0",
+  "description": "A full-page, Material-inspired photo review game layered over Google Photos. Review visible photos and organize with native Google Photos controls.",
+  "minimum_chrome_version": "116",
   "permissions": [
-    "activeTab",
-    "tabs",
-    "downloads",
     "storage",
-    "webNavigation",
-    "contextMenus",
-    "cookies",
-    "clipboardWrite",
-    "notifications",
-    "unlimitedStorage",
-    "scripting",
-    "declarativeNetRequest",
-    "sidePanel"
+    "activeTab"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "https://photos.google.com/*"
   ],
   "action": {
-    "default_icon": "images/icon_128.png",
-    "default_popup": "views/launcher.html"
-  },
-  "side_panel": {
-    "default_path": "views/dashboard.html"
+    "default_title": "Open Kinfolk Mode",
+    "default_icon": "images/icon_128.png"
   },
   "icons": {
     "16": "images/icon_16.png",
@@ -35,23 +22,20 @@
     "128": "images/icon_128.png"
   },
   "background": {
-    "service_worker": "src/background/service-worker.js"
+    "service_worker": "kinfolk/background.js"
   },
-  "options_page": "views/dashboard.html",
-  "incognito": "spanning",
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
-  },
-  "web_accessible_resources": [
+  "content_scripts": [
     {
-      "resources": [
-        "images/*",
-        "lib/*",
-        "stylesheets/*"
-      ],
       "matches": [
-        "<all_urls>"
-      ]
+        "https://photos.google.com/*"
+      ],
+      "js": [
+        "kinfolk/content.js"
+      ],
+      "run_at": "document_idle"
     }
-  ]
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self' "
+  }
 }
