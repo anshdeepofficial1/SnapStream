@@ -66,3 +66,11 @@ Open Kinfolk on Google Photos and choose **Review Quest**. Select or type a pers
 Records are saved in `chrome.storage.local`. Wrong-person labels receive the explicit status `needs-google-correction`. No face label is changed in Google Photos by a swipe. The current browser scanner cannot reliably map thumbnails to Google's private People & Pets face group identities, and the Photos Library API does not grant full access or face-group write operations. Only use **Google People** and Google's native interface to make actual name/group changes. This stage is a functional interaction prototype and **not** a completed Google Photos synchronization system.
 
 For full functionality, follow-up work requires testing Google Photos' native UI for an authorized workflow, matching each review candidate to a specific native group, and verifying results inside Google Photos. Do not treat XP or local statuses as proof of remote updates.
+
+## Google Photos People & Pets handoff — limitations and safety
+
+To link a group for review, navigate in native Google Photos to a specific named person, then open Kinfolk and choose **Review Quest → Link current People group**. The URL is saved locally and a shortcut returns you to that group. **Corrections** lists wrong-person decisions made during the swipe review and lets you return to Google Photos to apply native fixes.
+
+**This is not automatic face-group synchronization.** Google Photos' public API provides no endpoints for reading or writing the existing People & Pets group graph. The companion captures only rendered gallery media; it cannot verify that a candidate thumbnail is a particular face, or apply changes to native group assignments. A correction remains explicitly queued until completed through the Google Photos UI. Do not assume a swipe modified your actual cloud library.
+
+Official help: https://support.google.com/photos/answer/6128838?hl=en .
