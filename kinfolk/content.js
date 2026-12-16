@@ -166,7 +166,16 @@
    if(!src||(!src.startsWith('https://')&&!src.startsWith('blob:')&&!src.startsWith('data:image/')))continue;
    const id=src.split('?')[0].slice(0,800);
    if(!id||used.has(id))continue;
-   used.add(id);state.photos.push({id,src});
+   // Native links are optional. Do not derive undocumented media IDs from image URLs.
+   const anchor=el.closest('a[href]');
+   let photoUrl='';
+   if(anchor){
+     try{
+       const url=new URL(anchor.href,location.href);
+       if(url.origin==='https://photos.google.com'&&(/\/photo\/|\/search\/|\/people\//.test(url.pathname)))photoUrl=url.href;
+     }catch(_){}
+   }
+   used.add(id);state.photos.push({id,src,photoUrl,groupUrl:isPeopleContext()?location.href:''});
   }
   state.index=Math.min(state.index,Math.max(0,state.photos.length-1));
  }
@@ -188,7 +197,7 @@
    if(kind==='wrong'){state.correctionOpen=true;render();return;}
    state.history.push({id:p.id,before:state.records[p.id]||null,index:state.index});
    if(state.history.length>100)state.history.shift();
-   state.records[p.id]={kind,name:currentPerson(),reviewedAt:Date.now(),sync:'local-only',sourceGroupUrl:state.sourceGroupUrl||''};
+   state.records[p.id]={kind,name:currentPerson(),reviewedAt:Date.now(),sync:'local-only',sourceGroupUrl:p.groupUrl||state.sourceGroupUrl||'',photoUrl:p.photoUrl||''};
    save();state.correctionOpen=false;nextUnreviewed();
  }
  function saveCorrection(){
@@ -196,7 +205,7 @@
    const choice=view.querySelector('#correct-person')?.value?.trim()||'';
    if(!choice){view.querySelector('#correct-person')?.focus();return;}
    state.history.push({id:p.id,before:state.records[p.id]||null,index:state.index});
-   state.records[p.id]={kind:'wrong',name:currentPerson(),correctPerson:choice,reviewedAt:Date.now(),sync:'needs-google-correction',sourceGroupUrl:state.sourceGroupUrl||''};
+   state.records[p.id]={kind:'wrong',name:currentPerson(),correctPerson:choice,reviewedAt:Date.now(),sync:'needs-google-correction',sourceGroupUrl:p.groupUrl||state.sourceGroupUrl||'',photoUrl:p.photoUrl||''};
    if(choice!=='Unknown'&&!state.names.includes(choice))state.names.push(choice);
    save();state.correctionOpen=false;nextUnreviewed();
  }
@@ -228,7 +237,7 @@
        (state.correctionOpen?'<div class="correction"><h2>Who does this photo belong to?</h2><p>Record the correct name here. This flags a correction; it does not edit Google Photos automatically.</p><input class="input" id="correct-person" list="people-options" placeholder="Correct name or Unknown"><div class="footer-actions"><button class="primary" data-act="save-correction">Queue correction (not synced)</button><button class="pill" data-act="cancel-correction">Cancel</button></div></div>':'')
        :'<div class="empty">No photos collected. Start an auto-scan, then return here to swipe.</div>')+
        '<div class="notice">Corrections are queued LOCALLY. To actually fix the Google Photos face assignment, open the native group and use the original photo’s People → Edit controls. Kinfolk cannot sync face groups through the official API.</div>'+
- '<div class="footer-actions"><button class="pill" data-act="open-source-group">Open Google Photos group to correct ↗</button></div>'+
+ '<div class="footer-actions">'+(p?.photoUrl?'<button class="primary" data-act="open-photo">Open original photo ↗</button>':'')+'<button class="pill" data-act="open-source-group">Open Google Photos group ↗</button></div>'+
        '<div class="footer-actions"><button class="pill" data-act="auto">Careful auto-scan</button><button class="pill" data-act="native-people">Open Google People ↗</button></div></section>';
  };
 
@@ -269,6 +278,7 @@
   if(act==='native'){state.active=false;render();return;}
   if(act==='capture-group'){if(!captureGroup())alert('Open an individual People & Pets face group in Google Photos first, then activate Kinfolk to link it.');render();return;}
   if(act==='open-source-group'){openSourceGroup();return;}
+  if(act==='open-photo'){const p=photo();const dest=p?.photoUrl||'';if(dest.startsWith('https://photos.google.com/')){state.active=false;render();location.assign(dest);}else alert('No verified native photo link was available. Use Open Google Photos group instead.');return;}
   if(act==='correct'){decide('correct');return;}
   if(act==='later'){decide('later');return;}
   if(act==='wrong'){decide('wrong');return;}
