@@ -1,0 +1,42 @@
+name: Kinfolk Extension Checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manifest.json'
+      - 'kinfolk/**'
+      - 'images/icon_*.png'
+      - '.github/workflows/kinfolk-checks.yml'
+  pull_request:
+    paths:
+      - 'manifest.json'
+      - 'kinfolk/**'
+      - 'images/icon_*.png'
+      - '.github/workflows/kinfolk-checks.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: JavaScript syntax
+        run: |
+          node --check kinfolk/content.js
+          node --check kinfolk/background.js
+      - name: Manifest and icon checks
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const m=JSON.parse(fs.readFileSync('manifest.json','utf8'));
+          assert.equal(m.manifest_version,3);
+          assert.equal(m.action?.default_popup,undefined,'No popup allowed');
+          assert.deepEqual(m.host_permissions,['https://photos.google.com/*']);
+          for(const path of [m.background.service_worker,...m.content_scripts.flatMap(x=>x.js),...Object.values(m.icons)]){
+            assert.ok(fs.existsSync(path), 'Missing: '+path);
+          }
+          assert.ok(m.content_scripts.some(x=>x.matches.includes('https://photos.google.com/*')),'No Photos content script');
+          console.log('Manifest / files verified');
+          NODE
