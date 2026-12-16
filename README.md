@@ -1,80 +1,44 @@
-<div align="center">
+# Kinfolk — Google Photos Quest
 
-# 📸 SnapStream
+A full-page, Material-inspired Chrome extension experience for reviewing photos **on photos.google.com**.
 
-**Discover, filter, preview, and download images from webpages with a focused browser tool.**
+## Install
 
-![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000)
-![Version](https://img.shields.io/badge/Version-4.0.0-2563EB?style=for-the-badge)
-![Stars](https://img.shields.io/github/stars/anshdeepofficial1/SnapStream?style=for-the-badge&logo=github)
+1. Download or clone the repository.
+2. Open Chrome > `chrome://extensions`.
+3. Enable **Developer mode** and select **Load unpacked**.
+4. Pick the repository folder, open https://photos.google.com/, and click the Kinfolk toolbar icon.
+5. Scroll Google Photos to load photo tiles, activate Kinfolk, and scan visible photos.
 
-<a href="https://github.com/sponsors/anshdeepofficial1"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" /></a>
-<a href="https://buymeacoffee.com/anshdeepofficial1"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000" alt="Buy Me a Coffee" /></a>
+## What works in this first build
 
-</div>
+- Full-page responsive workspace, no popup or sidebar.
+- Home, Review Quest, People labels, and Help screens.
+- Review photos currently rendered in the page; confirm a person, mark no person, or flag a correction.
+- Local review history, distinct person labels, XP, and progress stored using `chrome.storage.local`.
+- Exit or return instantly to the native Google Photos page.
+- Existing SnapStream icon files retained.
+- Minimal permissions scoped to Google Photos; no backend and no uploads.
 
----
+## Important limitations
 
-## ✨ Overview
+The extension **does not** have unrestricted access to the entire Google Photos cloud library. Google Photos only renders a portion of photos as you scroll. Images captured by a visible-page scan may include other rendered imagery, and the image URL is an imperfect identifier: the scan is best-effort. The progress denominator means discovered photos, not all cloud photos.
 
-SnapStream is built for quickly finding useful images on webpages without manually opening and saving them one by one. It detects images from common page sources, filters unwanted results, provides previews, and supports direct individual or bulk downloads.
+The browser extension **does not** programmatically modify Google Photos People & Pets groups or album memberships. Local labels are not synced to Google Photos. Use the native Google Photos interface for real album changes. A robust, supported write path is subject to further API review and permission limits.
 
-## 🚀 Highlights
+No automatic face recognition is performed. Google Photos API policies prohibit generating face clusters from API-accessed images. No proprietary internal Google Photos APIs or hidden network endpoints are used.
 
-- Detect standard `<img>` elements
-- Read `srcset` and `<picture>` sources
-- Discover CSS background images
-- Detect linked image assets
-- Filter by JPG, PNG, GIF, and WebP
-- Apply minimum width and height filters
-- Exclude tiny/tracking images
-- Preview detected images in a grid
-- Download individual images directly
-- Bulk-download filtered results
-- Responsive extension interface
-- Manifest V3 architecture
+## Development
 
-## 🎯 Designed For
+The new extension entry is `manifest.json`, `kinfolk/background.js`, and `kinfolk/content.js`. The historical SnapStream implementation may remain in the repository for recoverability but is not loaded by the manifest.
 
-SnapStream is useful for designers, developers, researchers, content teams, and anyone who regularly needs to collect publicly accessible image assets from webpages they are authorized to use.
+## Privacy
 
-## 🛠️ Tech Stack
+All review records stay in the browser's extension storage. Photo URLs are held in memory for the current session and are not stored or sent to a Kinfolk server.
 
-| Area | Technology |
-| --- | --- |
-| Extension platform | Chrome / Chromium Manifest V3 |
-| Frontend | HTML, CSS, JavaScript |
-| Image discovery | DOM, attributes, CSS sources |
-| Downloads | Browser download APIs |
+## Roadmap
 
-## ⚡ Install From Source
-
-```bash
-git clone https://github.com/anshdeepofficial1/SnapStream.git
-cd SnapStream
-```
-
-For a Chromium browser, open the Extensions page, enable **Developer mode**, choose **Load unpacked**, and select the extension folder from this repository.
-
-## 🔎 Detection Flow
-
-SnapStream scans supported page image sources, applies the selected filters, removes low-value results, and presents the remaining assets for preview or download.
-
-## ⚖️ Responsible Use
-
-Only download or reuse media when you have permission or the content's license allows it. Website access does not automatically grant reuse rights.
-
-## 🤝 Contributing
-
-Contributions are welcome, particularly around detection reliability, responsive UX, filtering accuracy, browser compatibility, and download handling.
-
----
-
-<div align="center">
-Built by <a href="https://github.com/anshdeepofficial1">Anshdeep Singh</a>
-</div>
-
----
-
-**Developer profile:** This repository is part of the public project portfolio of [Anshdeep Singh](https://github.com/anshdeepofficial1). [Anshdeep Singh — official portfolio](https://anshdeepofficial1.tech/about) · [Public project directory](https://anshdeepofficial1.tech/work).
+- User-assisted native album operations with verified saved state.
+- Stable local photo identity and improved scan coverage.
+- Accessibility, keyboard controls, performance tests.
+- A complete policy review before any face detection functionality.
