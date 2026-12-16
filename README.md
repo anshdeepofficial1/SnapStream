@@ -42,3 +42,9 @@ All review records stay in the browser's extension storage. Photo URLs are held 
 - Stable local photo identity and improved scan coverage.
 - Accessibility, keyboard controls, performance tests.
 - A complete policy review before any face detection functionality.
+
+## Automatic scan pacing (December 2026)
+
+The dashboard offers **Careful auto-scan** (default) and **Thorough scan (slower)**. Both automatically traverse the rendered Google Photos gallery with overlapping scroll increments. Careful advances by about 40% of the viewport, waits at least 1.1 seconds, then checks loading thumbnails until stable or a 6.5-second cap. Thorough advances about 30%, waits at least 1.8 seconds, and checks up to 11 seconds. Both include an end-of-gallery settling check.
+
+These are heuristic thumbnail loads, **not** guaranteed coverage or access to full-resolution 70 MB originals. The number shown represents discovered candidate image URLs and may differ from the actual account photo count. Native Google Photos data is neither deleted nor modified by scanning. Do not close the tab or navigate away during the scan. 
