@@ -1,7 +1,7 @@
 (() => {
  if (window.__kinfolkLoaded) return;
  window.__kinfolkLoaded=true;
- const KEY='kinfolk-review-v1'; let state={page:'home',active:false,photos:[],index:0,records:{},names:[],showHelp:false,scanning:false,history:[],focusPerson:'',correctionOpen:false,swipeBusy:false,autoScanning:false,scanStep:0,scanStatus:'Idle',scanMode:'careful'};
+ const KEY='kinfolk-review-v1'; let state={page:'home',active:false,photos:[],index:0,records:{},names:[],showHelp:false,scanning:false,history:[],focusPerson:'',correctionOpen:false,swipeBusy:false,sourceGroupUrl:'',sourceGroupName:'',autoScanning:false,scanStep:0,scanStatus:'Idle',scanMode:'careful'};
  const host=document.createElement('div');host.id='kinfolk-overlay-host';host.style.display='none';document.documentElement.appendChild(host);
  const root=host.attachShadow({mode:'open'});
  const style=document.createElement('style');style.textContent=":host{all:initial;color-scheme:light}*{box-sizing:border-box}#app{--ink:#1b2623;--muted:#62716c;--primary:#2f6957;--pale:#edf4eb;--surface:#fff;--line:#dae5dd;position:fixed;inset:0;background:#f6f8f3;color:var(--ink);z-index:2147483647;font-family:Inter,Roboto,'Segoe UI',Arial,sans-serif;overflow:auto;font-size:15px;line-height:1.45}button,input{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100vh}.side{background:#eaf0e8;padding:30px 17px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line)}.brand{font-weight:850;font-size:23px;letter-spacing:-.8px;display:flex;align-items:center;gap:12px;padding:8px 12px 28px}.brand i{font-style:normal;background:var(--primary);color:#fff;border-radius:16px;width:39px;height:39px;display:grid;place-items:center}.nav{border:0;background:transparent;color:#455d53;padding:14px 17px;text-align:left;border-radius:18px;font-weight:650}.nav.on{background:#d0e9da;color:#164a37}.sidefoot{margin-top:auto;font-size:12px;color:var(--muted);padding:18px}.main{padding:35px clamp(20px,5vw,75px);max-width:1550px;width:100%;margin:0 auto}.top{display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:800;color:var(--primary)}h1{font-size:clamp(29px,4vw,49px);letter-spacing:-1.8px;line-height:1.12;margin:8px 0 10px}h2{font-size:22px;letter-spacing:-.5px;margin:0 0 7px}p{color:var(--muted);margin:5px 0 20px}.pill{border:1px solid var(--line);background:#fff;padding:11px 16px;border-radius:99px;color:var(--ink);font-weight:650}.primary{background:var(--primary);border:0;color:white;padding:13px 19px;border-radius:16px;font-weight:700}.primary:disabled{opacity:.5;cursor:not-allowed}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:28px 0}.stat,.panel,.review{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{font-size:30px;letter-spacing:-1px}.bar{height:9px;background:#e3ece5;border-radius:20px;overflow:hidden;margin:16px 0}.bar>b{display:block;height:100%;background:var(--primary);border-radius:20px}.columns{display:grid;grid-template-columns:1.3fr .7fr;gap:19px}.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.thumb{border:2px solid transparent;border-radius:14px;overflow:hidden;padding:0;background:#edf0ec;aspect-ratio:1}.thumb img{width:100%;height:100%;object-fit:cover}.thumb.selected{border-color:#276a51;outline:2px solid #b7e1cc}.empty{border:2px dashed var(--line);background:#f7faf6;border-radius:20px;padding:35px;text-align:center;color:var(--muted)}.review{max-width:760px;margin:24px auto;text-align:center}.heroPhoto{height:min(48vh,430px);background:#e9eeeb;border-radius:20px;overflow:hidden;display:grid;place-items:center}.heroPhoto img{width:100%;height:100%;object-fit:contain}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}.actions button{padding:12px 17px;border:1px solid var(--line);border-radius:16px;background:white;font-weight:700}.actions button.primary{background:var(--primary);color:#fff}.input{border:1px solid #b9cbbf;border-radius:14px;padding:13px;width:100%;max-width:380px;outline-color:var(--primary)}.tag{display:inline-flex;background:#e7f2e8;padding:8px 13px;border-radius:30px;color:#245944;font-size:13px;font-weight:700}.notice{font-size:13px;color:#5f6e62;background:#eef3e9;padding:15px;border-radius:16px;margin-top:16px}.footer-actions{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}.people{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.person{background:#e7f2e8;padding:12px 16px;border-radius:17px;font-weight:650}.mobilebar{display:none}@media(max-width:800px){.shell{display:block}.side{display:none}.main{padding:22px 17px 90px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:15px 10px;border-radius:18px}.stat strong{font-size:21px}.columns{grid-template-columns:1fr}.photos{grid-template-columns:repeat(3,1fr)}.top{align-items:flex-start}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#eaf0e8;z-index:2;justify-content:space-around;padding:10px 0;border-top:1px solid var(--line)}.mobilebar .nav{padding:10px 13px;font-size:12px}.review{padding:15px}.heroPhoto{height:38vh}}";style.textContent+=".swipe-layout{max-width:800px}.swipe-status{display:flex;justify-content:space-between;gap:10px;margin-bottom:18px}.focus-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}.focus-row label{font-size:13px;font-weight:700}.focus-row .input{max-width:230px}.swipe-stack{position:relative;width:min(100%,420px);height:min(53vh,510px);min-height:300px;margin:auto;touch-action:none;user-select:none}.swipe-shadow{position:absolute;inset:12px -4px -9px;border-radius:26px;background:#e0eee4;transform:rotate(-3deg)}.swipe-card{position:absolute;inset:0;border-radius:25px;background:#f2f5f2;overflow:hidden;box-shadow:0 18px 40px #173e3226;cursor:grab;transition:box-shadow .18s}.swipe-card img{width:100%;height:100%;object-fit:contain;pointer-events:none}.swipe-stamp{position:absolute;top:25px;border:5px solid;border-radius:15px;padding:5px 13px;font-size:24px;font-weight:900;letter-spacing:3px;display:none;background:#fff9}.stamp-wrong{color:#a8253c;left:18px;transform:rotate(-15deg)}.stamp-right{color:#237d54;right:18px;transform:rotate(15deg)}.stamp-later{color:#9b6a15;left:50%;top:40%;transform:translateX(-50%)}.swipe-card[data-direction=left] .stamp-wrong,.swipe-card[data-direction=right] .stamp-right,.swipe-card[data-direction=up] .stamp-later{display:block}.swipe-actions{display:flex;justify-content:center;gap:clamp(10px,4vw,35px);margin:23px 0}.swipe-action{height:76px;min-width:88px;border-radius:22px;background:#fff;border:1px solid #d5e2da;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:26px;font-weight:800}.swipe-action span{font-size:12px}.swipe-action.wrong{color:#b03651}.swipe-action.later{color:#88621b}.swipe-action.correct{color:#247d57}.correction{padding:20px;background:#eff5ef;border-radius:18px;margin:20px 0;text-align:left}.correction .footer-actions{justify-content:flex-start}";root.appendChild(style);
@@ -128,9 +128,25 @@
  }
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const reviewed=()=>Object.keys(state.records).length;
- const save=()=>chrome.storage.local.set({[KEY]:{records:state.records,names:state.names}});
+ const save=()=>chrome.storage.local.set({[KEY]:{records:state.records,names:state.names,sourceGroupUrl:state.sourceGroupUrl,sourceGroupName:state.sourceGroupName}});
+ const isPeopleContext=()=>location.origin==='https://photos.google.com' && /\/(people\/[^/?#]+|search\/[^?#]+)/.test(location.pathname);
+ const captureGroup=()=>{
+   if(!isPeopleContext())return false;
+   // An exact group URL must be captured while the user is viewing that group.
+   state.sourceGroupUrl=location.href;
+   state.sourceGroupName=(document.querySelector('h1')?.textContent||'').trim().slice(0,100);
+   if(state.sourceGroupName&&!state.focusPerson)state.focusPerson=state.sourceGroupName;
+   save();return true;
+ };
+ const openSourceGroup=()=>{
+   const target=state.sourceGroupUrl;
+   state.active=false;render();
+   if(target&&new URL(target).origin==='https://photos.google.com')location.assign(target);
+   else location.assign('https://photos.google.com/people');
+ };
+
  const pct=()=>state.photos.length?Math.min(100,Math.round(100*state.photos.filter(p=>state.records[p.id]).length/state.photos.length)):0;
- const nav=[['home','⌂ Overview'],['review','✓ Review Quest'],['people','♧ People'],['native-people','↗ Google People'],['help','? How it works']];
+ const nav=[['home','⌂ Overview'],['review','✓ Review Quest'],['people','♧ People'],['native-people','↗ Google People'],['corrections','⚑ Corrections'],['help','? How it works']];
  function collect(){
   const nodes=document.querySelectorAll('img,[style],[role="img"]');
   const used=new Set(state.photos.map(p=>p.id));
@@ -172,7 +188,7 @@
    if(kind==='wrong'){state.correctionOpen=true;render();return;}
    state.history.push({id:p.id,before:state.records[p.id]||null,index:state.index});
    if(state.history.length>100)state.history.shift();
-   state.records[p.id]={kind,name:currentPerson(),reviewedAt:Date.now(),sync:'local-only'};
+   state.records[p.id]={kind,name:currentPerson(),reviewedAt:Date.now(),sync:'local-only',sourceGroupUrl:state.sourceGroupUrl||''};
    save();state.correctionOpen=false;nextUnreviewed();
  }
  function saveCorrection(){
@@ -180,7 +196,7 @@
    const choice=view.querySelector('#correct-person')?.value?.trim()||'';
    if(!choice){view.querySelector('#correct-person')?.focus();return;}
    state.history.push({id:p.id,before:state.records[p.id]||null,index:state.index});
-   state.records[p.id]={kind:'wrong',name:currentPerson(),correctPerson:choice,reviewedAt:Date.now(),sync:'needs-google-correction'};
+   state.records[p.id]={kind:'wrong',name:currentPerson(),correctPerson:choice,reviewedAt:Date.now(),sync:'needs-google-correction',sourceGroupUrl:state.sourceGroupUrl||''};
    if(choice!=='Unknown'&&!state.names.includes(choice))state.names.push(choice);
    save();state.correctionOpen=false;nextUnreviewed();
  }
@@ -197,6 +213,8 @@
    return '<div class="eyebrow">People verification · Swipe Quest</div>'+
      '<h1>Is this '+esc(person||'the right person')+'?</h1>'+
      '<p>Swipe right to confirm, left to flag an incorrect group, or up to review later. Keyboard: ← / → / ↑, Z to undo.</p>'+
+ '<div class="notice">'+(state.sourceGroupUrl?'Source group: '+esc(state.sourceGroupName||'Google Photos People group'):'No native People group linked. Open a person in Google Photos first, then capture its group before reviewing.')+'</div>'+
+ '<div class="footer-actions"><button class="pill" data-act="capture-group">Link current People group</button><button class="pill" data-act="open-source-group">Open native group ↗</button></div>'+
      '<section class="review swipe-layout">'+
      '<div class="swipe-status"><span class="tag">'+(state.photos.length?state.index+1:0)+' / '+state.photos.length+' candidates</span><span class="tag">'+pendingCount()+' unreviewed</span></div>'+
      '<div class="focus-row"><label for="focus-person">Reviewing person</label><input id="focus-person" class="input" list="people-options" placeholder="Enter existing person name" value="'+esc(person)+'"><datalist id="people-options">'+state.names.map(n=>'<option value="'+esc(n)+'"></option>').join('')+'</datalist><button data-act="set-person" class="pill">Set name</button></div>'+
@@ -207,9 +225,10 @@
        '<button class="swipe-action correct" data-act="correct" aria-label="Correct person">✓ <span>Correct</span></button></div>'+
        '<div class="footer-actions"><button class="pill" data-act="undo" '+(!state.history.length?'disabled':'')+'>↶ Undo</button><button class="pill" data-act="previous">← Previous</button><button class="pill" data-act="next">Next →</button></div>'+
        (entry?'<div class="notice">Previous review: '+esc(entry.kind)+(entry.correctPerson?' → '+esc(entry.correctPerson):'')+' · '+esc(entry.sync||'local only')+'</div>':'')+
-       (state.correctionOpen?'<div class="correction"><h2>Who does this photo belong to?</h2><p>Record the correct name here. This flags a correction; it does not edit Google Photos automatically.</p><input class="input" id="correct-person" list="people-options" placeholder="Correct name or Unknown"><div class="footer-actions"><button class="primary" data-act="save-correction">Save correction for Google Photos</button><button class="pill" data-act="cancel-correction">Cancel</button></div></div>':'')
+       (state.correctionOpen?'<div class="correction"><h2>Who does this photo belong to?</h2><p>Record the correct name here. This flags a correction; it does not edit Google Photos automatically.</p><input class="input" id="correct-person" list="people-options" placeholder="Correct name or Unknown"><div class="footer-actions"><button class="primary" data-act="save-correction">Queue correction (not synced)</button><button class="pill" data-act="cancel-correction">Cancel</button></div></div>':'')
        :'<div class="empty">No photos collected. Start an auto-scan, then return here to swipe.</div>')+
-       '<div class="notice">Kinfolk review results remain local. To change Google Photos\' real People &amp; Pets groups, use their native correction controls. A swipe is never reported as synced.</div>'+
+       '<div class="notice">Corrections are queued LOCALLY. To actually fix the Google Photos face assignment, open the native group and use the original photo’s People → Edit controls. Kinfolk cannot sync face groups through the official API.</div>'+
+ '<div class="footer-actions"><button class="pill" data-act="open-source-group">Open Google Photos group to correct ↗</button></div>'+
        '<div class="footer-actions"><button class="pill" data-act="auto">Careful auto-scan</button><button class="pill" data-act="native-people">Open Google People ↗</button></div></section>';
  };
 
@@ -222,6 +241,15 @@
    if(state.page==='review')body=renderSwipe();
    if(state.page==='people')body='<div class="eyebrow">Your local labels</div><h1>People you have verified.</h1><p>These are labels created in Kinfolk, not Google Photos People & Pets groups.</p><div class="panel"><h2>Verified names</h2><div class="people">'+(state.names.length?state.names.map(n=>'<span class="person">'+esc(n)+'</span>').join(''):'<div class="empty">No verified names yet. Start the Photo Quest to add people.</div>')+'</div><div class="notice">Google Photos People & Pets names are not available through the official API. This extension does not claim to read them.</div></div>';
    if(state.page==='native-people')body='<div class="eyebrow">Real Google Photos organization</div><h1>Names that actually save.</h1><p>Review and edit Google Photos\' own People &amp; Pets groups. Kinfolk\'s local review labels do not change your Google account.</p><section class="columns"><div class="panel"><h2>Native People &amp; Pets</h2><p>Google Photos already detects groups of faces. Name them, verify duplicates, and correct wrong groups using Google\'s own controls.</p><div class="footer-actions"><button class="primary" data-act="native-people">Open People &amp; Pets ↗</button><button class="pill" data-act="native">Return to Google Photos</button></div><div class="notice">Names changed inside Google Photos are saved to your Google account. Google may not detect every face, and the extension cannot create missing native face detections.</div></div><div class="panel"><h2>Review checklist</h2><p><b>1.</b> Open a face group and click Add a name or Edit name label.</p><p><b>2.</b> For two groups of the same person, assign the same existing name and confirm Google\'s merge prompt only after checking.</p><p><b>3.</b> To fix a photo, open it, select Info → People → Edit, choose the correct face label and click Done.</p><p><b>4.</b> Reopen the face group to verify the changes saved.</p><span class="tag">No deleting or risky bulk edits</span></div></section>';
+   if(state.page==='corrections'){
+     const pending=state.photos.filter(p=>state.records[p.id]?.kind==='wrong');
+     body='<div class="eyebrow">Action queue · Local only</div><h1>Wrong-person corrections</h1>'+
+       '<p>These are flagged for correction, NOT saved into Google Photos. Open the original People group to make each change using Google Photos\' own controls.</p>'+
+       '<div class="panel"><h2>'+pending.length+' corrections queued</h2>'+
+       (pending.length?'<div class="photos">'+pending.map(p=>'<button class="thumb" title="Review queued correction" data-jump="'+esc(p.id)+'"><img src="'+esc(p.src)+'" alt="Pending correction"></button>').join('')+'</div>':'<div class="empty">No wrong-person corrections queued yet.</div>')+
+       '<div class="footer-actions"><button class="primary" data-act="open-source-group">Open original Google Photos group ↗</button></div>'+
+       '<div class="notice">A queued record is not proof of a Google Photos change. We cannot automatically mark these synced through its face-group API.</div></div>';
+   }
    if(state.page==='help')body='<div class="eyebrow">How it works</div><h1>Play safely inside Google Photos.</h1><div class="panel"><h2>1. Scan what is visible</h2><p>Only image tiles currently rendered in your browser are found. This is not a full Google Photos library scan.</p><h2>2. Confirm or skip</h2><p>Review photos and store your choices in this browser. No photo or face biometric data is uploaded to our servers.</p><h2>3. Organize originals in Google Photos</h2><p>Use the native Google Photos UI to create albums or correct People & Pets. Kinfolk cannot guarantee bulk write access or automatic face grouping.</p><h2>4. Resume anytime</h2><p>Review choices are saved locally and can be cleared below.</p><div class="footer-actions"><button class="pill" data-act="clear">Clear local quest progress</button><button class="primary" data-act="native">Return to Google Photos</button></div></div>';
    view.innerHTML='<div class="shell"><aside class="side"><div class="brand"><i>✿</i>Kinfolk</div>'+menu()+'<div class="sidefoot">Designed for Google Photos · Private beta<br>Only photos visible in the browser are scanned.</div></aside><main class="main"><div class="top"><div class="eyebrow">Material-inspired · Photo Quest</div><button class="pill" data-act="native">✕ Exit Kinfolk Mode</button></div>'+body+'</main></div><div class="mobilebar">'+menu().replace(/⌂ Overview/g,'Home').replace(/✓ Review Quest/g,'Review').replace(/♧ People/g,'People').replace(/\? How it works/g,'Help')+'</div>';
  }
@@ -239,6 +267,8 @@
   if(page){state.page=page;render();return;}
   if(jump){let i=state.photos.findIndex(p=>p.id===jump);if(i>=0)state.index=i;state.page='review';render();return;}
   if(act==='native'){state.active=false;render();return;}
+  if(act==='capture-group'){if(!captureGroup())alert('Open an individual People & Pets face group in Google Photos first, then activate Kinfolk to link it.');render();return;}
+  if(act==='open-source-group'){openSourceGroup();return;}
   if(act==='correct'){decide('correct');return;}
   if(act==='later'){decide('later');return;}
   if(act==='wrong'){decide('wrong');return;}
@@ -259,7 +289,7 @@
   if(act==='clear'&&confirm('Clear all Kinfolk review labels and XP stored in this browser?')){state.records={};state.names=[];save();render();}
  });
  chrome.runtime.onMessage.addListener(msg=>{if(msg.type==='KIN_FOLK_TOGGLE'){if(state.scanning){finishBrowse();return;}state.active=!state.active;if(state.active)collect();render();}});
- chrome.storage.local.get(KEY,raw=>{const data=raw[KEY]||{};state.records=data.records||{};state.names=data.names||[];render();});
+ chrome.storage.local.get(KEY,raw=>{const data=raw[KEY]||{};state.records=data.records||{};state.names=data.names||[];state.sourceGroupUrl=data.sourceGroupUrl||'';state.sourceGroupName=data.sourceGroupName||'';render();});
  let drag=null;
  view.addEventListener('pointerdown',e=>{
   const card=e.target.closest('#swipe-card');if(!card||!state.active||state.page!=='review'||state.correctionOpen)return;
