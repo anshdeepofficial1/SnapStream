@@ -74,3 +74,11 @@ To link a group for review, navigate in native Google Photos to a specific named
 **This is not automatic face-group synchronization.** Google Photos' public API provides no endpoints for reading or writing the existing People & Pets group graph. The companion captures only rendered gallery media; it cannot verify that a candidate thumbnail is a particular face, or apply changes to native group assignments. A correction remains explicitly queued until completed through the Google Photos UI. Do not assume a swipe modified your actual cloud library.
 
 Official help: https://support.google.com/photos/answer/6128838?hl=en .
+
+## Native photo correction handoff
+
+Kinfolk now retains a native Google Photos link for a scanned candidate **only when a real same-origin photo link appears in the rendered page**. On the swipe-review screen, **Open original photo** becomes available for those candidates. For images without such a link, Kinfolk provides a shortcut to the originating People group.
+
+In Google Photos, open the photo's **Info → People → Edit** to correct a detected label, or open the People group and use **More → Remove results** for images in the wrong group. These are Google Photos' own supported actions. The extension doesn't silently use undocumented Google Photos endpoints, generate missing native face detections, or report locally queued corrections as cloud-synced.
+
+**Known limitation:** Google Photos' current DOM may not provide an individual deep link for every thumbnail. This feature requires a live signed-in browser test for selector fidelity. Existing local scan data from before the update won't contain a photo link until scanned again.
